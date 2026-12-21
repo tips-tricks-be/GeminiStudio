@@ -1,4 +1,4 @@
-# Gemini Studio nl en engels
+# Gemini Studio test push
 
 AI Image, Video, Analysis & 3D Studio — bilingual (Dutch / English) desktop app.
 
