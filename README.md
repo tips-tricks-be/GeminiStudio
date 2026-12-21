@@ -1,3 +1,8 @@
+
+<img width="1901" height="1015" alt="Schermafbeelding 2026-12-21 112449" src="https://github.com/user-attachments/assets/c8cb6fca-cfc4-42fe-a75a-01fea1d9dd3d" />
+
+
+
 # Gemini Studio
 
 AI Image, Video, Analysis & 3D Studio — bilingual (Dutch / English) desktop app.
