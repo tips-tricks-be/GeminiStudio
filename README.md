@@ -35,3 +35,15 @@ AI Image, Video, Analysis & 3D Studio — bilingual (Dutch / English) desktop ap
 ├── installer.iss         # Inno Setup script (no secrets)
 ├── make-icon.ps1         # Icon generation script
 └── GeminiStudio.sln      # Solution file
+```
+## Functies
+- Schakelaar voor NL/EN in de rechterbovenhoek (wordt opgeslagen in de gebruikersinstellingen en blijft behouden bij een herinstallatie).
+- **Prompt-builder en presets** voor workflows rond afbeeldingen, video en 3D.
+- **Sessie-telemetrie** (aanroepen, aantal tokens, geschatte kosten en status van de bridge-poort).
+- **Gebruik je eigen api (BYOK):** Er is geen API-sleutel van de ontwikkelaar ingebed in de broncode of het installatiebestand.
+API-sleutel & gebruikersgegevens
+Voer je eigen API-sleutel in via 'Instellingen'.
+Gebruikersconfiguraties (API-sleutel, taalvoorkeur, aangepaste presets) worden opgeslagen in: %LocalAppData%\GeminiStudio\
+- Bij het opnieuw installeren of bijwerken van de app via het installatiebestand blijven je lokale API-sleutel en instellingen behouden.
+Projectstructuur
+
