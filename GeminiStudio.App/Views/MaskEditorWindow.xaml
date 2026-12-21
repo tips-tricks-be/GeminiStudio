@@ -1,0 +1,63 @@
+<Window x:Class="GeminiStudio.App.Views.MaskEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:GeminiStudio.App.Localization"
+        Title="{loc:Loc Mask_Title}" Height="880" Width="1280"
+        Background="{StaticResource WindowBg}" WindowStartupLocation="CenterOwner">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0">
+            <Button DockPanel.Dock="Right" Content="{loc:Loc Mask_ClearMask}" Click="OnClearMask"
+                    Style="{StaticResource GhostButton}"/>
+            <TextBlock Text="{loc:Loc Mask_PaintHint}"
+                       Foreground="{StaticResource TextMuted}" FontSize="12" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#FF141519" CornerRadius="8" ClipToBounds="True">
+                <Grid x:Name="EditorHost" SizeChanged="OnHostSizeChanged">
+                    <Image x:Name="SourceImage" Stretch="Fill"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <InkCanvas x:Name="MaskInk" Background="Transparent" EditingMode="Ink"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Background="#FF141519" CornerRadius="8" Margin="10,0,0,0">
+                <Grid>
+                    <Image x:Name="ResultImage" Stretch="Uniform" Margin="6"/>
+                    <TextBlock x:Name="ResultPlaceholder" Text="{loc:Loc Mask_ResultPlaceholder}"
+                               Foreground="{StaticResource TextMuted}" FontSize="13"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock Text="{loc:Loc Mask_Instruction}" Foreground="{StaticResource TextMuted}"
+                       FontSize="12" Margin="0,0,0,4"/>
+            <TextBox x:Name="InstructionBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64"/>
+            <DockPanel Margin="0,10,0,0">
+                <Button x:Name="ApplyButton" Content="{loc:Loc Common_Apply}" Click="OnApply"/>
+                <Button Content="{loc:Loc Common_SavePng}" Click="OnSave" Style="{StaticResource GhostButton}"
+                        Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Mask_UseResult}" Click="OnUseResult" Style="{StaticResource GhostButton}"
+                        Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Common_Close}" Click="OnClose" Style="{StaticResource GhostButton}"
+                        Margin="8,0,0,0"/>
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource TextMuted}" FontSize="12"
+                           VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

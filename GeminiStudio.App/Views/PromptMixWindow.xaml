@@ -1,0 +1,48 @@
+<Window x:Class="GeminiStudio.App.Views.PromptMixWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:GeminiStudio.App.Localization"
+        Title="{loc:Loc Mix_Title}" Height="620" Width="760"
+        Background="{StaticResource WindowBg}" WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Foreground="{StaticResource TextMuted}" FontSize="12"
+                   Text="{loc:Loc Mix_Intro}"/>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Prompt A" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Prompt B" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextPrimary}" Margin="10,0,0,4"/>
+
+            <TextBox x:Name="PromptA" Grid.Row="1" Grid.Column="0" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+            <TextBox x:Name="PromptB" Grid.Row="1" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" Margin="10,0,0,0"/>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <DockPanel>
+                <Button Content="{loc:Loc Mix_Button}" Click="OnMix" IsDefault="True"/>
+                <Button DockPanel.Dock="Right" Content="{loc:Loc Common_Cancel}" Click="OnCancel"
+                        Style="{StaticResource GhostButton}"/>
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource TextMuted}" FontSize="12"
+                           VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

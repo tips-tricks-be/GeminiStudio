@@ -1,0 +1,39 @@
+## Build & output mappen (niet in repo, wel via GitHub Releases)
+bin/
+obj/
+publish/
+installer/
+Output/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.msi
+
+## Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+## Secrets, API-sleutels & lokale gebruikersconfiguratie
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+settings.json
+*.key
+*.pem
+*.pfx
+
+## Tijdelijke bestanden & OS-rommel
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp

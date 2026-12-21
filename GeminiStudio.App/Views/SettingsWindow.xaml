@@ -1,0 +1,109 @@
+<Window x:Class="GeminiStudio.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:GeminiStudio.App.Localization"
+        Title="{loc:Loc Settings_Title}" Height="690" Width="500"
+        Background="{StaticResource WindowBg}" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Label Content="{loc:Loc Language_Label}" FontWeight="SemiBold"/>
+                <ComboBox x:Name="LanguageBox" Margin="0,2,0,12">
+                    <ComboBoxItem Content="Nederlands" Tag="nl" IsSelected="True"/>
+                    <ComboBoxItem Content="English" Tag="en"/>
+                </ComboBox>
+
+                <Label Content="{loc:Loc Settings_ApiKeyLabel}" FontWeight="SemiBold"/>
+                <PasswordBox x:Name="ApiKeyBox" Margin="0,2,0,10"/>
+                <TextBlock Text="{loc:Loc Settings_ApiKeyHint}"
+                           Foreground="{StaticResource TextMuted}" FontSize="11" Margin="0,0,0,12"/>
+
+                <Label Content="{loc:Loc Settings_TripoKeyLabel}" FontWeight="SemiBold"/>
+                <PasswordBox x:Name="TripoKeyBox" Margin="0,2,0,6"/>
+                <TextBlock Text="{loc:Loc Settings_TripoKeyHint}"
+                           Foreground="{StaticResource TextMuted}" FontSize="11" TextWrapping="Wrap"
+                           Margin="0,0,0,12"/>
+
+                <Label Content="{loc:Loc Settings_ImageModel}" FontWeight="SemiBold"/>
+                <ComboBox x:Name="ImageModelBox" Margin="0,2,0,10">
+                    <ComboBoxItem Content="gemini-3.1-flash-image" IsSelected="True"/>
+                    <ComboBoxItem Content="gemini-2.5-flash-image"/>
+                    <ComboBoxItem Content="gemini-3-pro-image"/>
+                </ComboBox>
+
+                <Label Content="{loc:Loc Settings_AnalysisModel}" FontWeight="SemiBold"/>
+                <ComboBox x:Name="AnalysisModelBox" Margin="0,2,0,10">
+                    <ComboBoxItem Content="gemini-3.5-flash" IsSelected="True"/>
+                    <ComboBoxItem Content="gemini-3.8-flash"/>
+                </ComboBox>
+
+                <Label Content="{loc:Loc Settings_ThreeDModel}" FontWeight="SemiBold"/>
+                <ComboBox x:Name="ThreeDModelBox" Margin="0,2,0,10">
+                    <ComboBoxItem Content="gemini-3.5-flash" IsSelected="True"/>
+                    <ComboBoxItem Content="gemini-3.8-flash"/>
+                </ComboBox>
+
+                <Label Content="{loc:Loc Settings_VideoModel}" FontWeight="SemiBold"/>
+                <ComboBox x:Name="VideoModelBox" Margin="0,2,0,4">
+                    <ComboBoxItem Content="gemini-omni-1.2-flash" IsSelected="True"/>
+                </ComboBox>
+
+                <Border Background="#FF22242B" CornerRadius="6" Padding="12" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Settings_PricingHeader}"
+                                   Foreground="{StaticResource TextPrimary}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Text="{loc:Loc Settings_PricingHint}"
+                                   Foreground="{StaticResource TextMuted}" FontSize="11" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,8,8">
+                                <TextBlock Text="{loc:Loc Settings_Currency}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="CurrencyBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="8,0,0,8">
+                                <TextBlock Text="{loc:Loc Settings_InputPrice}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="InputPriceBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Margin="0,0,8,8">
+                                <TextBlock Text="{loc:Loc Settings_OutputPrice}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="OutputPriceBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,8">
+                                <TextBlock Text="{loc:Loc Settings_VideoPrice720}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="VideoPriceBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Margin="0,0,8,0">
+                                <TextBlock Text="{loc:Loc Settings_VideoPrice1080}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="VideoHdPriceBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,0">
+                                <TextBlock Text="{loc:Loc Settings_MaxVideoPrice}" Foreground="{StaticResource TextMuted}" FontSize="11"/>
+                                <TextBox x:Name="MaxVideoPriceBox" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{loc:Loc Settings_VideoPriceHint}"
+                                   Foreground="{StaticResource TextMuted}" FontSize="11" TextWrapping="Wrap"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="{loc:Loc Common_Cancel}" Click="OnCancel" Style="{StaticResource GhostButton}" Padding="14,7"/>
+            <Button Content="{loc:Loc Common_Save}" Click="OnSave" Margin="10,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
